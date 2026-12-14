@@ -1,0 +1,23 @@
+name: rl_playground
+description: Camera-based layout scanning (ArUco + OpenCV) and tabular Q-Learning layout optimization.
+publish_to: none
+version: 0.1.0+1
+
+environment:
+  sdk: ^3.12.0
+  flutter: ">=3.44.0"
+
+dependencies:
+  flutter:
+    sdk: flutter
+  layout_native:
+    path: packages/layout_native
+  permission_handler: ^13.1.1
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^6.0.0
+
+flutter:
+  uses-material-design: true
