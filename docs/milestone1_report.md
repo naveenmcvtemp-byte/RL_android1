@@ -108,3 +108,33 @@ Use this to find why a different app fails while this one runs.
 | Camera preview | PreviewView PlatformView | Black preview, wrong rotation or misaligned overlay? |
 | Threading | background executor, main-thread channel sends | Heavy work on the UI thread, or channel calls from a background thread? |
 | Does it crash on start? | no | Crash right after opening: often a missing native library, missing model file, or an R8-stripped class |
+
+---
+
+## 5. Comparison: why Pose_capture crashes on start (checked 2026-12-15)
+
+Source: the crash log that Pose_capture's own CI emulator test posted (build 4).
+
+```
+FATAL EXCEPTION: pool-2-thread-1
+java.lang.ExceptionInInitializerError
+  at com.google.mediapipe.tasks.core.TaskRunner.create
+  at com.google.mediapipe.tasks.vision.poselandmarker.PoseLandmarker.createFromOptions
+Caused by: java.lang.IllegalStateException: no caller found on the stack for: ct
+  at com.google.mediapipe.framework.Graph.<clinit>
+```
+
+| Step | What happens |
+|---|---|
+| 1 | The release build runs R8, which renames classes to short names (`ct`, `x2`) to make the APK smaller |
+| 2 | MediaPipe logs through **Flogger**, which works out who called it by reading **class names on the call stack** |
+| 3 | The names are renamed, so Flogger can't find its caller and throws while MediaPipe's `Graph` class loads |
+| 4 | This happens on a background thread with nothing catching it, so Android kills the whole app |
+
+**Why RL Playground doesn't hit this:**
+- OpenCV doesn't look up class names at runtime. Its only need is that JNI-called classes keep their names, and `-keep class org.opencv.**` covers that.
+- RL Playground has no model files, no protobuf and no GPU delegate.
+- Its frame analysis catches every error (`catch (t: Throwable)`) and sends it to the screen instead of crashing.
+
+**Fix already in Pose_capture** (commit `a625170`): `-keep class com.google.common.flogger.** { *; }` and catching
+model-loading errors. Its build 5 was still running when this was written, and it still needs a phone test.
