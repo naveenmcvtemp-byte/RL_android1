@@ -145,7 +145,7 @@ If the repo is private, these calls need a token: ask the user before setting on
 
 | Milestone (info.md section 14) | Status |
 |---|---|
-| 1. Flutter project, camera, OpenCV, ArUco detection, board calibration | built on GitHub (run 2, tests pass), not yet tried on a phone |
+| 1. Flutter project, camera, OpenCV, ArUco detection, board calibration | **done**: built on GitHub, confirmed working on the phone 2026-12-14 (see docs/milestone1_report.md) |
 | 2. Digital grid, object placement, manual corrections, validation | not started |
 | 3. Q-Learning, virtual environment, state/action/reward, unit tests | not started |
 | 4. Training screen, live agent view, learning curve, pause/resume | not started |
