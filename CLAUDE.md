@@ -119,6 +119,10 @@ If the repo is private, these calls need a token: ask the user before setting on
   **arm64-v8a** APK (almost every modern phone), armeabi-v7a for very old phones.
 - OpenCV Java classes are called from JNI: keep them from R8 (`-keep class org.opencv.** { *; }` in the plugin's
   `consumer-rules.pro`).
+- **permission_handler_android needs compileSdk 37**; Flutter's default is 36, so the workflow sets the app's
+  `compileSdk = 37` with `sed` (fails at `checkReleaseAarMetadata` otherwise).
+- **GitHub API limit**: 60 requests/hour without a login. Poll every 60 s at most; if it runs out, read the public
+  page `https://github.com/<owner>/<repo>/actions/runs/<id>` instead (annotations are in the HTML).
 - CameraX needs minSdk ≥ 23; Flutter's default is 24, the workflow forces at least 24.
 - Releases are signed with the debug key (fine for sideloading).
 

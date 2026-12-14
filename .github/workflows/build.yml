@@ -42,10 +42,12 @@ jobs:
         run: |
           flutter create --platforms=android --project-name rl_playground --org com.rlplayground .
           sed -i -E 's/minSdk = flutter\.minSdkVersion/minSdk = maxOf(flutter.minSdkVersion, 24)/' android/app/build.gradle.kts || true
+          # permission_handler_android needs compileSdk 37 (Flutter's default is 36)
+          sed -i -E 's/compileSdk = flutter\.compileSdkVersion/compileSdk = 37/' android/app/build.gradle.kts
           sed -i 's/android:label="rl_playground"/android:label="RL Playground"/' android/app/src/main/AndroidManifest.xml || true
           # Android lint crashes on release builds (tool bug): skip it
           sed -i -E 's/^android \{/android {\n    lint { checkReleaseBuilds = false; abortOnError = false }/' android/app/build.gradle.kts
-          grep -nE "minSdk|lint" android/app/build.gradle.kts
+          grep -nE "compileSdk|minSdk|lint" android/app/build.gradle.kts
           grep -n "android:label" android/app/src/main/AndroidManifest.xml
       - name: Build APK (one per CPU type; OpenCV is large)
         run: bash .github/scripts/run_and_report.sh flutter build apk --release --split-per-abi
