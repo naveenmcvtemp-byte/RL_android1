@@ -34,3 +34,7 @@ exports/
 .vscode/
 .DS_Store
 Thumbs.db
+
+# Generated print sheets (re-create with print/make_marker_sheet.py)
+print/*.pdf
+print/*.png
