@@ -10,7 +10,7 @@ Full requirements: [info.md](info.md). Working rules for Claude: [CLAUDE.md](CLA
 
 | Milestone | What it adds | Status |
 |---|---|---|
-| 1 | Camera, OpenCV, ArUco marker detection, board calibration | code written, waiting for a phone test |
+| 1 | Camera, OpenCV, ArUco marker detection, board calibration | builds on GitHub, waiting for a phone test |
 | 2 | Digital grid, manual corrections, layout check | not started |
 | 3 | Q-Learning engine (state, actions, reward) + tests | not started |
 | 4 | Training screen, live agent view, learning curve | not started |
